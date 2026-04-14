@@ -108,8 +108,15 @@ class AudioPipeline:
             backend=ai_cfg["backend"],
             mock_response=ai_cfg.get("mock_response", "Ready!"),
             openai_model=ai_cfg.get("openai_model", "gpt-4o-mini"),
-            ollama_model=ai_cfg.get("ollama_model", "llama3"),
+            ollama_model=ai_cfg.get("ollama_model", "llama3.1:latest"),
             ollama_host=ai_cfg.get("ollama_host", "http://localhost:11434"),
+            ollama_system_prompt=ai_cfg.get(
+                "ollama_system_prompt",
+                "You are a helpful, concise voice assistant. "
+                "Respond clearly and briefly since your responses will be spoken aloud. "
+                "Keep responses under 2-3 sentences unless the user asks for detail."
+            ),
+            ollama_timeout=ai_cfg.get("ollama_timeout", 120),
         )
 
         logger.info("Pipeline initialized. Ready to start.")

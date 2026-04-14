@@ -27,14 +27,18 @@ class AIExecutor:
         mock_response: str = "I heard you and I'm ready to help!",
         openai_api_key: Optional[str] = None,
         openai_model: str = "gpt-4o-mini",
-        ollama_model: str = "llama3",
+        ollama_model: str = "llama3.1:latest",
         ollama_host: str = "http://localhost:11434",
+        ollama_system_prompt: str = "You are a helpful assistant.",
+        ollama_timeout: int = 120,
     ):
         self.backend = backend.lower()
         self.mock_response = mock_response
         self.openai_model = openai_model
         self.ollama_model = ollama_model
         self.ollama_host = ollama_host
+        self.ollama_system_prompt = ollama_system_prompt
+        self.ollama_timeout = ollama_timeout
 
         if self.backend == "openai":
             self._init_openai(openai_api_key)
@@ -119,15 +123,18 @@ class AIExecutor:
     def _run_ollama(self, text: str) -> str:
         try:
             resp = self._requests.post(
-                f"{self.ollama_host}/api/generate",
+                f"{self.ollama_host}/api/chat",
                 json={
                     "model": self.ollama_model,
-                    "prompt": text,
+                    "messages": [
+                        {"role": "system", "content": self.ollama_system_prompt},
+                        {"role": "user", "content": text}
+                    ],
                     "stream": False,
                 },
-                timeout=30,
+                timeout=self.ollama_timeout,
             )
-            return resp.json().get("response", "No response from Ollama.")
+            return resp.json().get("message", {}).get("content", "No response from Ollama.")
         except Exception as e:
             logger.error(f"Ollama error: {e}")
             return f"[Error] {e}"

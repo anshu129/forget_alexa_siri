@@ -7,7 +7,7 @@ audio:
   sample_rate: 16000          # Hz (Whisper expects 16kHz)
   channels: 1                 # Mono
   chunk_size: 512             # Frames per VAD chunk (~32ms @ 16kHz)
-  device_index: null          # null = system default mic
+  device_index: 1             # null = system default mic
 
 # --- Voice Activity Detection ---
 vad:
@@ -46,10 +46,15 @@ decision:
 
 # --- AI Execution Layer ---
 ai:
-  backend: "mock"             # mock | openai | ollama
+  backend: "ollama"            # mock | openai | ollama
   openai_model: "gpt-4o-mini"
-  ollama_model: "llama3"
+  ollama_model: "llama3.1:latest"   # llama3.1:latest (4.9GB) or llama3:70b (40GB)
   ollama_host: "http://localhost:11434"
+  ollama_timeout: 120          # Seconds — increase for large models
+  ollama_system_prompt: >-
+    You are a helpful, concise voice assistant.
+    Respond clearly and briefly since your responses will be spoken aloud.
+    Keep responses under 2-3 sentences unless the user asks for detail.
   mock_response: "I heard you and I'm ready to help!"
 
 # --- Dashboard ---
