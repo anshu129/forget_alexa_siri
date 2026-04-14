@@ -141,3 +141,384 @@
 2026-04-14 15:43:11,557 [INFO] __main__: Dashboard: http://127.0.0.1:5000
 2026-04-14 15:43:11,557 [INFO] dashboard.app: Starting dashboard at http://127.0.0.1:5000
 2026-04-14 15:43:28,158 [INFO] dashboard.app: Dashboard client connected.
+2026-04-14 15:50:07,521 [INFO] __main__: ============================================================
+2026-04-14 15:50:07,521 [INFO] __main__:   Intent-Based Always-On Audio AI System
+2026-04-14 15:50:07,521 [INFO] __main__: ============================================================
+2026-04-14 15:50:07,521 [INFO] __main__:   STT Model   : base
+2026-04-14 15:50:07,522 [INFO] __main__:   Intent Model: facebook/bart-large-mnli
+2026-04-14 15:50:07,522 [INFO] __main__:   Threshold   : 0.72
+2026-04-14 15:50:07,522 [INFO] __main__:   AI Backend  : ollama
+2026-04-14 15:50:07,522 [INFO] __main__: ============================================================
+2026-04-14 15:50:13,842 [INFO] core.pipeline: Initializing pipeline components...
+2026-04-14 15:50:13,843 [INFO] core.vad: Loading Silero VAD model...
+2026-04-14 15:50:14,327 [INFO] core.vad: Silero VAD loaded successfully.
+2026-04-14 15:50:14,327 [INFO] core.stt: Loading Whisper 'base' model...
+2026-04-14 15:50:15,506 [INFO] core.stt: Whisper loaded in 1.18s
+2026-04-14 15:50:15,506 [INFO] core.intent: Loading zero-shot classifier: facebook/bart-large-mnli
+2026-04-14 15:50:16,211 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/facebook/bart-large-mnli/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-04-14 15:50:16,214 [WARNING] huggingface_hub.utils._http: Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-04-14 15:50:16,280 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/facebook/bart-large-mnli/d7645e127eaf1aefc7862fd59a17a5aa8558b8ce/config.json "HTTP/1.1 200 OK"
+2026-04-14 15:50:17,073 [INFO] httpx: HTTP Request: GET https://huggingface.co/api/models/facebook/bart-large-mnli/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-04-14 15:50:17,552 [INFO] httpx: HTTP Request: GET https://huggingface.co/api/models/facebook/bart-large-mnli/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-04-14 15:50:17,814 [INFO] core.intent: Intent classifier loaded in 2.31s
+2026-04-14 15:50:17,815 [INFO] core.decision: Decision log DB ready at: logs/decisions.db
+2026-04-14 15:50:17,815 [INFO] ai.executor: Ollama backend configured at http://localhost:11434
+2026-04-14 15:50:17,816 [INFO] ai.executor: AI Executor ready (backend=ollama)
+2026-04-14 15:50:17,816 [INFO] core.pipeline: Pipeline initialized. Ready to start.
+2026-04-14 15:50:17,825 [ERROR] core.pipeline: Mic capture error: Error starting stream: Unanticipated host error [PaErrorCode -9999]: 'WdmSyncIoctl: DeviceIoControl GLE = 0x0000048F (prop_set = {1D58C920-AC9B-11CF-A5D6-28DB04C10000}, prop_id = 0)' [Windows WDM-KS error 0]
+2026-04-14 15:50:17,828 [INFO] __main__: Dashboard: http://127.0.0.1:5000
+2026-04-14 15:50:17,828 [INFO] dashboard.app: Starting dashboard at http://127.0.0.1:5000
+2026-04-14 15:50:26,280 [INFO] dashboard.app: Dashboard client connected.
+2026-04-14 15:52:07,162 [INFO] __main__: ============================================================
+2026-04-14 15:52:07,162 [INFO] __main__:   Intent-Based Always-On Audio AI System
+2026-04-14 15:52:07,163 [INFO] __main__: ============================================================
+2026-04-14 15:52:07,163 [INFO] __main__:   STT Model   : base
+2026-04-14 15:52:07,163 [INFO] __main__:   Intent Model: facebook/bart-large-mnli
+2026-04-14 15:52:07,163 [INFO] __main__:   Threshold   : 0.72
+2026-04-14 15:52:07,163 [INFO] __main__:   AI Backend  : ollama
+2026-04-14 15:52:07,163 [INFO] __main__: ============================================================
+2026-04-14 15:52:14,042 [INFO] core.pipeline: Initializing pipeline components...
+2026-04-14 15:52:14,042 [INFO] core.vad: Loading Silero VAD model...
+2026-04-14 15:52:14,503 [INFO] core.vad: Silero VAD loaded successfully.
+2026-04-14 15:52:14,504 [INFO] core.stt: Loading Whisper 'base' model...
+2026-04-14 15:52:15,618 [INFO] core.stt: Whisper loaded in 1.11s
+2026-04-14 15:52:15,619 [INFO] core.intent: Loading zero-shot classifier: facebook/bart-large-mnli
+2026-04-14 15:52:17,509 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/facebook/bart-large-mnli/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-04-14 15:52:17,514 [WARNING] huggingface_hub.utils._http: Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-04-14 15:52:17,564 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/facebook/bart-large-mnli/d7645e127eaf1aefc7862fd59a17a5aa8558b8ce/config.json "HTTP/1.1 200 OK"
+2026-04-14 15:52:18,209 [INFO] httpx: HTTP Request: GET https://huggingface.co/api/models/facebook/bart-large-mnli/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-04-14 15:52:18,549 [INFO] httpx: HTTP Request: GET https://huggingface.co/api/models/facebook/bart-large-mnli/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-04-14 15:52:18,875 [INFO] core.intent: Intent classifier loaded in 3.26s
+2026-04-14 15:52:18,877 [INFO] core.decision: Decision log DB ready at: logs/decisions.db
+2026-04-14 15:52:18,877 [INFO] ai.executor: Ollama backend configured at http://localhost:11434
+2026-04-14 15:52:18,877 [INFO] ai.executor: AI Executor ready (backend=ollama)
+2026-04-14 15:52:18,877 [INFO] core.pipeline: Pipeline initialized. Ready to start.
+2026-04-14 15:52:18,897 [INFO] core.pipeline: Pipeline started - listening...
+2026-04-14 15:52:18,897 [INFO] __main__: Running in headless mode (no dashboard). Press Ctrl+C to stop.
+2026-04-14 15:52:18,897 [WARNING] core.pipeline: Failed to open input device None: Error starting stream: Unanticipated host error [PaErrorCode -9999]: 'WdmSyncIoctl: DeviceIoControl GLE = 0x0000048F (prop_set = {1D58C920-AC9B-11CF-A5D6-28DB04C10000}, prop_id = 0)' [Windows WDM-KS error 0]
+2026-04-14 15:52:18,898 [WARNING] core.pipeline: Failed to open input device 1: Error opening InputStream: Invalid device [PaErrorCode -9996]
+2026-04-14 15:52:18,898 [ERROR] core.pipeline: Mic capture error: unable to open any input device.
+2026-04-14 15:52:18,898 [ERROR] core.pipeline:   device=None -> Error starting stream: Unanticipated host error [PaErrorCode -9999]: 'WdmSyncIoctl: DeviceIoControl GLE = 0x0000048F (prop_set = {1D58C920-AC9B-11CF-A5D6-28DB04C10000}, prop_id = 0)' [Windows WDM-KS error 0]
+2026-04-14 15:52:18,898 [ERROR] core.pipeline:   device=1 -> Error opening InputStream: Invalid device [PaErrorCode -9996]
+2026-04-14 15:52:18,898 [ERROR] core.pipeline: Run `python main.py --list-devices` and set a valid `audio.device_index` in config.yaml.
+2026-04-14 15:53:46,908 [INFO] __main__: ============================================================
+2026-04-14 15:53:46,908 [INFO] __main__:   Intent-Based Always-On Audio AI System
+2026-04-14 15:53:46,908 [INFO] __main__: ============================================================
+2026-04-14 15:53:46,908 [INFO] __main__:   STT Model   : base
+2026-04-14 15:53:46,909 [INFO] __main__:   Intent Model: facebook/bart-large-mnli
+2026-04-14 15:53:46,909 [INFO] __main__:   Threshold   : 0.72
+2026-04-14 15:53:46,909 [INFO] __main__:   AI Backend  : ollama
+2026-04-14 15:53:46,909 [INFO] __main__: ============================================================
+2026-04-14 15:53:53,775 [INFO] core.pipeline: Initializing pipeline components...
+2026-04-14 15:53:53,775 [INFO] core.vad: Loading Silero VAD model...
+2026-04-14 15:53:54,178 [INFO] core.vad: Silero VAD loaded successfully.
+2026-04-14 15:53:54,178 [INFO] core.stt: Loading Whisper 'base' model...
+2026-04-14 15:53:55,250 [INFO] core.stt: Whisper loaded in 1.07s
+2026-04-14 15:53:55,250 [INFO] core.intent: Loading zero-shot classifier: facebook/bart-large-mnli
+2026-04-14 15:53:56,013 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/facebook/bart-large-mnli/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-04-14 15:53:56,014 [WARNING] huggingface_hub.utils._http: Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-04-14 15:53:56,071 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/facebook/bart-large-mnli/d7645e127eaf1aefc7862fd59a17a5aa8558b8ce/config.json "HTTP/1.1 200 OK"
+2026-04-14 15:53:56,705 [INFO] httpx: HTTP Request: GET https://huggingface.co/api/models/facebook/bart-large-mnli/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-04-14 15:53:57,028 [INFO] httpx: HTTP Request: GET https://huggingface.co/api/models/facebook/bart-large-mnli/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-04-14 15:53:57,360 [INFO] core.intent: Intent classifier loaded in 2.11s
+2026-04-14 15:53:57,361 [INFO] core.decision: Decision log DB ready at: logs/decisions.db
+2026-04-14 15:53:57,362 [INFO] ai.executor: Ollama backend configured at http://localhost:11434
+2026-04-14 15:53:57,362 [INFO] ai.executor: AI Executor ready (backend=ollama)
+2026-04-14 15:53:57,362 [INFO] core.pipeline: Pipeline initialized. Ready to start.
+2026-04-14 15:53:57,371 [INFO] core.pipeline: Pipeline started - listening...
+2026-04-14 15:53:57,371 [INFO] __main__: Running in headless mode (no dashboard). Press Ctrl+C to stop.
+2026-04-14 15:53:57,371 [WARNING] core.pipeline: Failed to open input device None: Error starting stream: Unanticipated host error [PaErrorCode -9999]: 'WdmSyncIoctl: DeviceIoControl GLE = 0x0000048F (prop_set = {1D58C920-AC9B-11CF-A5D6-28DB04C10000}, prop_id = 0)' [Windows WDM-KS error 0]
+2026-04-14 15:53:57,372 [WARNING] core.pipeline: Failed to open input device 1: Error opening InputStream: Invalid device [PaErrorCode -9996]
+2026-04-14 15:53:57,372 [ERROR] core.pipeline: Mic capture error: unable to open any input device.
+2026-04-14 15:53:57,372 [ERROR] core.pipeline:   device=None -> Error starting stream: Unanticipated host error [PaErrorCode -9999]: 'WdmSyncIoctl: DeviceIoControl GLE = 0x0000048F (prop_set = {1D58C920-AC9B-11CF-A5D6-28DB04C10000}, prop_id = 0)' [Windows WDM-KS error 0]
+2026-04-14 15:53:57,372 [ERROR] core.pipeline:   device=1 -> Error opening InputStream: Invalid device [PaErrorCode -9996]
+2026-04-14 15:53:57,372 [ERROR] core.pipeline: Run `python main.py --list-devices` and set a valid `audio.device_index` in config.yaml.
+2026-04-14 15:56:17,284 [INFO] __main__: ============================================================
+2026-04-14 15:56:17,284 [INFO] __main__:   Intent-Based Always-On Audio AI System
+2026-04-14 15:56:17,285 [INFO] __main__: ============================================================
+2026-04-14 15:56:17,285 [INFO] __main__:   STT Model   : base
+2026-04-14 15:56:17,285 [INFO] __main__:   Intent Model: facebook/bart-large-mnli
+2026-04-14 15:56:17,285 [INFO] __main__:   Threshold   : 0.72
+2026-04-14 15:56:17,285 [INFO] __main__:   AI Backend  : ollama
+2026-04-14 15:56:17,285 [INFO] __main__: ============================================================
+2026-04-14 15:56:25,460 [INFO] core.pipeline: Initializing pipeline components...
+2026-04-14 15:56:25,461 [INFO] core.vad: Loading Silero VAD model...
+2026-04-14 15:56:25,939 [INFO] core.vad: Silero VAD loaded successfully.
+2026-04-14 15:56:25,939 [INFO] core.stt: Loading Whisper 'base' model...
+2026-04-14 15:56:27,016 [INFO] core.stt: Whisper loaded in 1.08s
+2026-04-14 15:56:27,016 [INFO] core.intent: Loading zero-shot classifier: facebook/bart-large-mnli
+2026-04-14 15:56:27,902 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/facebook/bart-large-mnli/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-04-14 15:56:27,963 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/facebook/bart-large-mnli/d7645e127eaf1aefc7862fd59a17a5aa8558b8ce/config.json "HTTP/1.1 200 OK"
+2026-04-14 15:56:28,639 [INFO] httpx: HTTP Request: GET https://huggingface.co/api/models/facebook/bart-large-mnli/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-04-14 15:56:28,934 [INFO] httpx: HTTP Request: GET https://huggingface.co/api/models/facebook/bart-large-mnli/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-04-14 15:56:29,208 [INFO] core.intent: Intent classifier loaded in 2.19s
+2026-04-14 15:56:29,209 [INFO] core.decision: Decision log DB ready at: logs/decisions.db
+2026-04-14 15:56:29,210 [INFO] ai.executor: Ollama backend configured at http://localhost:11434
+2026-04-14 15:56:29,210 [INFO] ai.executor: AI Executor ready (backend=ollama)
+2026-04-14 15:56:29,210 [INFO] core.pipeline: Pipeline initialized. Ready to start.
+2026-04-14 15:56:29,254 [INFO] core.pipeline: Pipeline started - listening...
+2026-04-14 15:56:29,254 [INFO] __main__: Running in headless mode (no dashboard). Press Ctrl+C to stop.
+2026-04-14 15:56:29,318 [INFO] core.pipeline: Mic stream open (device=Headset (EarPods), SR=16000, chunk=512)
+2026-04-14 15:56:57,439 [INFO] __main__: ============================================================
+2026-04-14 15:56:57,440 [INFO] __main__:   Intent-Based Always-On Audio AI System
+2026-04-14 15:56:57,440 [INFO] __main__: ============================================================
+2026-04-14 15:56:57,440 [INFO] __main__:   STT Model   : base
+2026-04-14 15:56:57,440 [INFO] __main__:   Intent Model: facebook/bart-large-mnli
+2026-04-14 15:56:57,441 [INFO] __main__:   Threshold   : 0.72
+2026-04-14 15:56:57,441 [INFO] __main__:   AI Backend  : ollama
+2026-04-14 15:56:57,441 [INFO] __main__: ============================================================
+2026-04-14 15:57:06,005 [INFO] core.pipeline: Initializing pipeline components...
+2026-04-14 15:57:06,005 [INFO] core.vad: Loading Silero VAD model...
+2026-04-14 15:57:06,521 [INFO] core.vad: Silero VAD loaded successfully.
+2026-04-14 15:57:06,521 [INFO] core.stt: Loading Whisper 'base' model...
+2026-04-14 15:57:07,613 [INFO] core.stt: Whisper loaded in 1.09s
+2026-04-14 15:57:07,614 [INFO] core.intent: Loading zero-shot classifier: facebook/bart-large-mnli
+2026-04-14 15:57:08,385 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/facebook/bart-large-mnli/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-04-14 15:57:08,386 [WARNING] huggingface_hub.utils._http: Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-04-14 15:57:08,448 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/facebook/bart-large-mnli/d7645e127eaf1aefc7862fd59a17a5aa8558b8ce/config.json "HTTP/1.1 200 OK"
+2026-04-14 15:57:09,207 [INFO] httpx: HTTP Request: GET https://huggingface.co/api/models/facebook/bart-large-mnli/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-04-14 15:57:09,504 [INFO] httpx: HTTP Request: GET https://huggingface.co/api/models/facebook/bart-large-mnli/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-04-14 15:57:09,846 [INFO] core.intent: Intent classifier loaded in 2.23s
+2026-04-14 15:57:09,848 [INFO] core.decision: Decision log DB ready at: logs/decisions.db
+2026-04-14 15:57:09,848 [INFO] ai.executor: Ollama backend configured at http://localhost:11434
+2026-04-14 15:57:09,848 [INFO] ai.executor: AI Executor ready (backend=ollama)
+2026-04-14 15:57:09,849 [INFO] core.pipeline: Pipeline initialized. Ready to start.
+2026-04-14 15:57:09,857 [INFO] core.pipeline: Pipeline started - listening...
+2026-04-14 15:57:09,858 [INFO] __main__: Dashboard: http://127.0.0.1:5000
+2026-04-14 15:57:09,858 [INFO] dashboard.app: Starting dashboard at http://127.0.0.1:5000
+2026-04-14 15:57:09,896 [INFO] core.pipeline: Mic stream open (device=Headset (EarPods), SR=16000, chunk=512)
+2026-04-14 15:57:12,947 [INFO] dashboard.app: Dashboard client connected.
+2026-04-14 15:57:38,904 [INFO] dashboard.app: Dashboard client connected.
+2026-04-14 15:57:57,968 [INFO] dashboard.app: Dashboard client disconnected.
+2026-04-14 15:58:09,858 [INFO] core.pipeline: Running AI for: 'Open earphone, switch off light.'
+2026-04-14 15:58:09,860 [INFO] ai.executor: AI Execute [ollama]: 'Open earphone, switch off light.'
+2026-04-14 15:58:12,964 [INFO] ai.executor: AI Response [3103ms]: 'No response from Ollama.'
+2026-04-14 15:58:23,896 [INFO] dashboard.app: Dashboard client disconnected.
+2026-04-14 15:58:24,948 [INFO] dashboard.app: Dashboard client connected.
+2026-04-14 15:59:09,959 [INFO] dashboard.app: Dashboard client disconnected.
+2026-04-14 15:59:11,965 [INFO] dashboard.app: Dashboard client connected.
+2026-04-14 15:59:14,216 [INFO] core.pipeline: Running AI for: 'Abel, Executive centres we ski outro'
+2026-04-14 15:59:14,217 [INFO] ai.executor: AI Execute [ollama]: 'Abel, Executive centres we ski outro'
+2026-04-14 15:59:17,319 [INFO] ai.executor: AI Response [3101ms]: 'No response from Ollama.'
+2026-04-14 15:59:57,031 [INFO] dashboard.app: Dashboard client disconnected.
+2026-04-14 15:59:57,956 [INFO] dashboard.app: Dashboard client connected.
+2026-04-14 16:03:33,252 [INFO] __main__: ============================================================
+2026-04-14 16:03:33,252 [INFO] __main__:   Intent-Based Always-On Audio AI System
+2026-04-14 16:03:33,253 [INFO] __main__: ============================================================
+2026-04-14 16:03:33,253 [INFO] __main__:   STT Model   : base
+2026-04-14 16:03:33,253 [INFO] __main__:   Intent Model: facebook/bart-large-mnli
+2026-04-14 16:03:33,253 [INFO] __main__:   Threshold   : 0.72
+2026-04-14 16:03:33,254 [INFO] __main__:   AI Backend  : ollama
+2026-04-14 16:03:33,254 [INFO] __main__: ============================================================
+2026-04-14 16:03:39,679 [INFO] core.pipeline: Initializing pipeline components...
+2026-04-14 16:03:39,680 [INFO] core.vad: Loading Silero VAD model...
+2026-04-14 16:03:40,190 [INFO] core.vad: Silero VAD loaded successfully.
+2026-04-14 16:03:40,190 [INFO] core.stt: Loading Whisper 'base' model...
+2026-04-14 16:03:41,180 [INFO] core.stt: Whisper loaded in 0.99s
+2026-04-14 16:03:41,180 [INFO] core.intent: Loading zero-shot classifier: facebook/bart-large-mnli
+2026-04-14 16:03:41,996 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/facebook/bart-large-mnli/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-04-14 16:03:42,000 [WARNING] huggingface_hub.utils._http: Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-04-14 16:03:42,056 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/facebook/bart-large-mnli/d7645e127eaf1aefc7862fd59a17a5aa8558b8ce/config.json "HTTP/1.1 200 OK"
+2026-04-14 16:03:42,660 [INFO] httpx: HTTP Request: GET https://huggingface.co/api/models/facebook/bart-large-mnli/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-04-14 16:03:43,123 [INFO] httpx: HTTP Request: GET https://huggingface.co/api/models/facebook/bart-large-mnli/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-04-14 16:03:43,363 [INFO] core.intent: Intent classifier loaded in 2.18s
+2026-04-14 16:03:43,364 [INFO] core.decision: Decision log DB ready at: logs/decisions.db
+2026-04-14 16:03:43,365 [INFO] ai.executor: Ollama backend configured at http://localhost:11434
+2026-04-14 16:03:43,365 [INFO] ai.executor: AI Executor ready (backend=ollama)
+2026-04-14 16:03:43,366 [INFO] core.pipeline: Pipeline initialized. Ready to start.
+2026-04-14 16:03:43,373 [INFO] core.pipeline: Pipeline started - listening...
+2026-04-14 16:03:43,375 [INFO] __main__: Dashboard: http://127.0.0.1:5000
+2026-04-14 16:03:43,375 [INFO] dashboard.app: Starting dashboard at http://127.0.0.1:5000
+2026-04-14 16:03:43,444 [INFO] core.pipeline: Mic stream open (device=Headset (EarPods), SR=16000, chunk=512)
+2026-04-14 16:03:54,921 [INFO] dashboard.app: Dashboard client connected.
+2026-04-14 16:04:05,577 [INFO] dashboard.app: Threshold updated to 0.71
+2026-04-14 16:04:39,929 [INFO] dashboard.app: Dashboard client disconnected.
+2026-04-14 16:04:40,988 [INFO] dashboard.app: Dashboard client connected.
+2026-04-14 16:05:40,080 [INFO] __main__: ============================================================
+2026-04-14 16:05:40,081 [INFO] __main__:   Intent-Based Always-On Audio AI System
+2026-04-14 16:05:40,082 [INFO] __main__: ============================================================
+2026-04-14 16:05:40,082 [INFO] __main__:   STT Model   : base
+2026-04-14 16:05:40,082 [INFO] __main__:   Intent Model: facebook/bart-large-mnli
+2026-04-14 16:05:40,083 [INFO] __main__:   Threshold   : 0.72
+2026-04-14 16:05:40,084 [INFO] __main__:   AI Backend  : ollama
+2026-04-14 16:05:40,084 [INFO] __main__: ============================================================
+2026-04-14 16:05:50,437 [INFO] __main__: ============================================================
+2026-04-14 16:05:50,437 [INFO] __main__:   Intent-Based Always-On Audio AI System
+2026-04-14 16:05:50,438 [INFO] __main__: ============================================================
+2026-04-14 16:05:50,438 [INFO] __main__:   STT Model   : base
+2026-04-14 16:05:50,438 [INFO] __main__:   Intent Model: facebook/bart-large-mnli
+2026-04-14 16:05:50,439 [INFO] __main__:   Threshold   : 0.72
+2026-04-14 16:05:50,439 [INFO] __main__:   AI Backend  : ollama
+2026-04-14 16:05:50,439 [INFO] __main__: ============================================================
+2026-04-14 16:05:56,640 [INFO] core.pipeline: Initializing pipeline components...
+2026-04-14 16:05:56,640 [INFO] core.vad: Loading Silero VAD model...
+2026-04-14 16:05:57,121 [INFO] core.vad: Silero VAD loaded successfully.
+2026-04-14 16:05:57,122 [INFO] core.stt: Loading Whisper 'base' model...
+2026-04-14 16:05:58,070 [INFO] core.stt: Whisper loaded in 0.95s
+2026-04-14 16:05:58,071 [INFO] core.intent: Loading zero-shot classifier: facebook/bart-large-mnli
+2026-04-14 16:05:58,944 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/facebook/bart-large-mnli/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-04-14 16:05:58,945 [WARNING] huggingface_hub.utils._http: Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-04-14 16:05:59,008 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/facebook/bart-large-mnli/d7645e127eaf1aefc7862fd59a17a5aa8558b8ce/config.json "HTTP/1.1 200 OK"
+2026-04-14 16:05:59,748 [INFO] httpx: HTTP Request: GET https://huggingface.co/api/models/facebook/bart-large-mnli/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-04-14 16:06:00,062 [INFO] httpx: HTTP Request: GET https://huggingface.co/api/models/facebook/bart-large-mnli/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-04-14 16:06:00,333 [INFO] core.intent: Intent classifier loaded in 2.26s
+2026-04-14 16:06:00,335 [INFO] core.decision: Decision log DB ready at: logs/decisions.db
+2026-04-14 16:06:00,335 [INFO] ai.executor: Ollama backend configured at http://localhost:11434
+2026-04-14 16:06:00,336 [INFO] ai.executor: AI Executor ready (backend=ollama)
+2026-04-14 16:06:00,336 [INFO] core.pipeline: Pipeline initialized. Ready to start.
+2026-04-14 16:06:00,343 [INFO] core.pipeline: Pipeline started - listening...
+2026-04-14 16:06:00,344 [INFO] __main__: Dashboard: http://127.0.0.1:5000
+2026-04-14 16:06:00,344 [INFO] dashboard.app: Starting dashboard at http://127.0.0.1:5000
+2026-04-14 16:06:00,381 [INFO] core.pipeline: Mic stream open (device=Headset (EarPods), SR=16000, chunk=512)
+2026-04-14 16:06:00,462 [INFO] dashboard.app: Dashboard client connected.
+2026-04-14 16:06:17,852 [INFO] dashboard.app: Dashboard client connected.
+2026-04-14 16:06:19,932 [INFO] dashboard.app: Dashboard client connected.
+2026-04-14 16:06:45,466 [INFO] dashboard.app: Dashboard client disconnected.
+2026-04-14 16:06:46,965 [INFO] dashboard.app: Dashboard client connected.
+2026-04-14 16:07:02,875 [INFO] dashboard.app: Dashboard client disconnected.
+2026-04-14 16:07:04,250 [INFO] dashboard.app: Dashboard client connected.
+2026-04-14 16:07:04,928 [INFO] dashboard.app: Dashboard client disconnected.
+2026-04-14 16:07:06,964 [INFO] dashboard.app: Dashboard client connected.
+2026-04-14 16:07:31,968 [INFO] dashboard.app: Dashboard client disconnected.
+2026-04-14 16:07:33,958 [INFO] dashboard.app: Dashboard client connected.
+2026-04-14 16:07:49,266 [INFO] dashboard.app: Dashboard client disconnected.
+2026-04-14 16:07:50,470 [INFO] dashboard.app: Dashboard client connected.
+2026-04-14 16:07:51,985 [INFO] dashboard.app: Dashboard client disconnected.
+2026-04-14 16:07:52,950 [INFO] dashboard.app: Dashboard client connected.
+2026-04-14 16:08:41,982 [INFO] __main__: ============================================================
+2026-04-14 16:08:41,982 [INFO] __main__:   Intent-Based Always-On Audio AI System
+2026-04-14 16:08:41,983 [INFO] __main__: ============================================================
+2026-04-14 16:08:41,983 [INFO] __main__:   STT Model   : base
+2026-04-14 16:08:41,984 [INFO] __main__:   Intent Model: facebook/bart-large-mnli
+2026-04-14 16:08:41,984 [INFO] __main__:   Threshold   : 0.72
+2026-04-14 16:08:41,984 [INFO] __main__:   AI Backend  : ollama
+2026-04-14 16:08:41,984 [INFO] __main__: ============================================================
+2026-04-14 16:08:48,244 [INFO] core.pipeline: Initializing pipeline components...
+2026-04-14 16:08:48,244 [INFO] core.vad: Loading Silero VAD model...
+2026-04-14 16:08:48,744 [INFO] core.vad: Silero VAD loaded successfully.
+2026-04-14 16:08:48,744 [INFO] core.stt: Loading Whisper 'base' model...
+2026-04-14 16:08:49,685 [INFO] core.stt: Whisper loaded in 0.94s
+2026-04-14 16:08:49,688 [INFO] core.intent: Loading zero-shot classifier: facebook/bart-large-mnli
+2026-04-14 16:08:50,463 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/facebook/bart-large-mnli/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-04-14 16:08:50,464 [WARNING] huggingface_hub.utils._http: Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-04-14 16:08:50,531 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/facebook/bart-large-mnli/d7645e127eaf1aefc7862fd59a17a5aa8558b8ce/config.json "HTTP/1.1 200 OK"
+2026-04-14 16:08:51,262 [INFO] httpx: HTTP Request: GET https://huggingface.co/api/models/facebook/bart-large-mnli/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-04-14 16:08:51,582 [INFO] httpx: HTTP Request: GET https://huggingface.co/api/models/facebook/bart-large-mnli/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-04-14 16:08:51,869 [INFO] core.intent: Intent classifier loaded in 2.18s
+2026-04-14 16:08:51,871 [INFO] core.decision: Decision log DB ready at: logs/decisions.db
+2026-04-14 16:08:51,871 [INFO] ai.executor: Ollama backend configured at http://localhost:11434
+2026-04-14 16:08:51,872 [INFO] ai.executor: AI Executor ready (backend=ollama)
+2026-04-14 16:08:51,872 [INFO] core.pipeline: Pipeline initialized. Ready to start.
+2026-04-14 16:08:51,879 [INFO] core.pipeline: Pipeline started - listening...
+2026-04-14 16:08:51,879 [INFO] __main__: Dashboard: http://127.0.0.1:5000
+2026-04-14 16:08:51,880 [INFO] dashboard.app: Starting dashboard at http://127.0.0.1:5000
+2026-04-14 16:08:51,952 [INFO] core.pipeline: Mic stream open (device=Headset (EarPods), SR=16000, chunk=512)
+2026-04-14 16:08:52,357 [INFO] dashboard.app: Dashboard client connected.
+2026-04-14 16:08:52,950 [INFO] dashboard.app: Dashboard client connected.
+2026-04-14 16:08:53,960 [INFO] dashboard.app: Dashboard client connected.
+2026-04-14 16:09:00,876 [INFO] dashboard.app: Dashboard client connected.
+2026-04-14 16:09:31,313 [INFO] core.pipeline: Running AI for: 'Turn off the fan.'
+2026-04-14 16:09:31,316 [INFO] ai.executor: AI Execute [ollama]: 'Turn off the fan.'
+2026-04-14 16:09:34,197 [INFO] ai.executor: AI Response [2881ms]: 'No response from Ollama.'
+2026-04-14 16:09:37,372 [INFO] dashboard.app: Dashboard client disconnected.
+2026-04-14 16:09:38,007 [INFO] dashboard.app: Dashboard client disconnected.
+2026-04-14 16:09:38,568 [INFO] dashboard.app: Dashboard client connected.
+2026-04-14 16:09:38,950 [INFO] dashboard.app: Dashboard client connected.
+2026-04-14 16:09:38,975 [INFO] dashboard.app: Dashboard client disconnected.
+2026-04-14 16:09:39,949 [INFO] dashboard.app: Dashboard client connected.
+2026-04-14 16:09:45,878 [INFO] dashboard.app: Dashboard client disconnected.
+2026-04-14 16:09:46,950 [INFO] dashboard.app: Dashboard client connected.
+2026-04-14 16:10:23,600 [INFO] dashboard.app: Dashboard client disconnected.
+2026-04-14 16:10:23,958 [INFO] dashboard.app: Dashboard client disconnected.
+2026-04-14 16:10:24,592 [INFO] dashboard.app: Dashboard client connected.
+2026-04-14 16:10:24,964 [INFO] dashboard.app: Dashboard client disconnected.
+2026-04-14 16:10:25,953 [INFO] dashboard.app: Dashboard client connected.
+2026-04-14 16:10:25,957 [INFO] dashboard.app: Dashboard client connected.
+2026-04-14 16:10:31,964 [INFO] dashboard.app: Dashboard client disconnected.
+2026-04-14 16:10:33,061 [INFO] dashboard.app: Dashboard client connected.
+2026-04-14 16:11:08,319 [INFO] core.pipeline: Running AI for: 'Turn off the fan.'
+2026-04-14 16:11:08,320 [INFO] ai.executor: AI Execute [ollama]: 'Turn off the fan.'
+2026-04-14 16:11:08,357 [INFO] core.pipeline: Running AI for: 'Turn off the fan.'
+2026-04-14 16:11:08,359 [INFO] ai.executor: AI Execute [ollama]: 'Turn off the fan.'
+2026-04-14 16:11:09,614 [INFO] dashboard.app: Dashboard client disconnected.
+2026-04-14 16:11:10,954 [INFO] dashboard.app: Dashboard client disconnected.
+2026-04-14 16:11:10,963 [INFO] dashboard.app: Dashboard client disconnected.
+2026-04-14 16:11:11,071 [INFO] dashboard.app: Dashboard client connected.
+2026-04-14 16:11:11,177 [INFO] ai.executor: AI Response [2856ms]: 'No response from Ollama.'
+2026-04-14 16:11:11,772 [INFO] ai.executor: AI Response [3413ms]: 'No response from Ollama.'
+2026-04-14 16:11:12,956 [INFO] dashboard.app: Dashboard client connected.
+2026-04-14 16:11:12,961 [INFO] dashboard.app: Dashboard client connected.
+2026-04-14 16:11:16,045 [INFO] core.pipeline: Running AI for: 'Turn on the light.'
+2026-04-14 16:11:16,046 [INFO] ai.executor: AI Execute [ollama]: 'Turn on the light.'
+2026-04-14 16:11:16,135 [WARNING] core.pipeline: Mic input appears near-silent for >5s (rms=0.000015). Check OS mic permissions, input mute, and selected device.
+2026-04-14 16:11:16,148 [INFO] core.pipeline: Running AI for: 'Turn on the light.'
+2026-04-14 16:11:16,149 [INFO] ai.executor: AI Execute [ollama]: 'Turn on the light.'
+2026-04-14 16:11:16,337 [INFO] core.pipeline: Mic input recovered (rms=0.000454).
+2026-04-14 16:11:18,088 [INFO] dashboard.app: Dashboard client disconnected.
+2026-04-14 16:11:18,757 [INFO] ai.executor: AI Response [2710ms]: 'No response from Ollama.'
+2026-04-14 16:11:19,230 [INFO] ai.executor: AI Response [3081ms]: 'No response from Ollama.'
+2026-04-14 16:11:19,945 [INFO] dashboard.app: Dashboard client connected.
+2026-04-14 16:11:21,588 [WARNING] core.pipeline: Mic input appears near-silent for >5s (rms=0.000015). Check OS mic permissions, input mute, and selected device.
+2026-04-14 16:11:22,836 [INFO] core.pipeline: Mic input recovered (rms=0.000491).
+2026-04-14 16:18:38,397 [INFO] __main__: ============================================================
+2026-04-14 16:18:38,397 [INFO] __main__:   Intent-Based Always-On Audio AI System
+2026-04-14 16:18:38,398 [INFO] __main__: ============================================================
+2026-04-14 16:18:38,398 [INFO] __main__:   STT Model   : base
+2026-04-14 16:18:38,398 [INFO] __main__:   Intent Model: facebook/bart-large-mnli
+2026-04-14 16:18:38,399 [INFO] __main__:   Threshold   : 0.72
+2026-04-14 16:18:38,399 [INFO] __main__:   AI Backend  : ollama
+2026-04-14 16:18:38,399 [INFO] __main__: ============================================================
+2026-04-14 16:18:50,678 [INFO] core.pipeline: Initializing pipeline components...
+2026-04-14 16:18:50,678 [INFO] core.vad: Loading Silero VAD model...
+2026-04-14 16:18:51,488 [INFO] core.vad: Silero VAD loaded successfully.
+2026-04-14 16:18:51,488 [INFO] core.stt: Loading Whisper 'base' model...
+2026-04-14 16:18:52,986 [INFO] core.stt: Whisper loaded in 1.50s
+2026-04-14 16:18:52,987 [INFO] core.intent: Loading zero-shot classifier: facebook/bart-large-mnli
+2026-04-14 16:18:53,995 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/facebook/bart-large-mnli/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-04-14 16:18:54,034 [WARNING] huggingface_hub.utils._http: Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-04-14 16:18:54,101 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/facebook/bart-large-mnli/d7645e127eaf1aefc7862fd59a17a5aa8558b8ce/config.json "HTTP/1.1 200 OK"
+2026-04-14 16:18:54,962 [INFO] httpx: HTTP Request: GET https://huggingface.co/api/models/facebook/bart-large-mnli/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-04-14 16:18:55,998 [INFO] httpx: HTTP Request: GET https://huggingface.co/api/models/facebook/bart-large-mnli/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-04-14 16:18:56,327 [INFO] core.intent: Intent classifier loaded in 3.34s
+2026-04-14 16:18:56,329 [INFO] core.decision: Decision log DB ready at: logs/decisions.db
+2026-04-14 16:18:56,330 [INFO] ai.executor: Ollama backend configured at http://localhost:11434
+2026-04-14 16:18:56,330 [INFO] ai.executor: AI Executor ready (backend=ollama)
+2026-04-14 16:18:56,331 [INFO] core.pipeline: Pipeline initialized. Ready to start.
+2026-04-14 16:18:56,352 [INFO] core.pipeline: Pipeline started - listening...
+2026-04-14 16:18:56,353 [INFO] __main__: Dashboard: http://127.0.0.1:5000
+2026-04-14 16:18:56,353 [INFO] dashboard.app: Starting dashboard at http://127.0.0.1:5000
+2026-04-14 16:18:56,375 [INFO] werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-04-14 16:18:56,376 [INFO] werkzeug: [33mPress CTRL+C to quit[0m
+2026-04-14 16:18:56,404 [INFO] core.pipeline: Mic stream open (device=Headset (EarPods), SR=16000, chunk=512)
+2026-04-14 16:18:57,612 [INFO] werkzeug: 127.0.0.1 - - [14/Apr/2026 16:18:57] "GET /socket.io/?EIO=4&transport=polling&t=PsBcz01 HTTP/1.1" 200 -
+2026-04-14 16:18:57,635 [INFO] dashboard.app: Dashboard client connected.
+2026-04-14 16:18:57,638 [INFO] werkzeug: 127.0.0.1 - - [14/Apr/2026 16:18:57] "POST /socket.io/?EIO=4&transport=polling&t=PsBcz0J&sid=BscdZIrCcZPP9iqBAAAA HTTP/1.1" 200 -
+2026-04-14 16:18:57,638 [INFO] werkzeug: 127.0.0.1 - - [14/Apr/2026 16:18:57] "GET /socket.io/?EIO=4&transport=polling&t=PsBcz0L&sid=BscdZIrCcZPP9iqBAAAA HTTP/1.1" 200 -
+2026-04-14 16:18:57,680 [INFO] werkzeug: 127.0.0.1 - - [14/Apr/2026 16:18:57] "GET /api/status HTTP/1.1" 200 -
+2026-04-14 16:18:57,947 [INFO] werkzeug: 127.0.0.1 - - [14/Apr/2026 16:18:57] "GET /socket.io/?EIO=4&transport=polling&t=PsBcz5N HTTP/1.1" 200 -
+2026-04-14 16:18:57,955 [INFO] dashboard.app: Dashboard client connected.
+2026-04-14 16:18:57,956 [INFO] werkzeug: 127.0.0.1 - - [14/Apr/2026 16:18:57] "POST /socket.io/?EIO=4&transport=polling&t=PsBcz5U&sid=5-rwtK1liCDP38EqAAAC HTTP/1.1" 200 -
+2026-04-14 16:18:57,960 [INFO] werkzeug: 127.0.0.1 - - [14/Apr/2026 16:18:57] "GET /socket.io/?EIO=4&transport=polling&t=PsBcz5V&sid=5-rwtK1liCDP38EqAAAC HTTP/1.1" 200 -
+2026-04-14 16:18:57,975 [INFO] werkzeug: 127.0.0.1 - - [14/Apr/2026 16:18:57] "GET /api/status HTTP/1.1" 200 -
+2026-04-14 16:18:58,953 [INFO] werkzeug: 127.0.0.1 - - [14/Apr/2026 16:18:58] "GET /socket.io/?EIO=4&transport=polling&t=PsBczL4 HTTP/1.1" 200 -
+2026-04-14 16:18:58,960 [INFO] dashboard.app: Dashboard client connected.
+2026-04-14 16:18:58,961 [INFO] werkzeug: 127.0.0.1 - - [14/Apr/2026 16:18:58] "POST /socket.io/?EIO=4&transport=polling&t=PsBczLC&sid=ZHvg85kvmsk7flMFAAAE HTTP/1.1" 200 -
+2026-04-14 16:18:58,965 [INFO] werkzeug: 127.0.0.1 - - [14/Apr/2026 16:18:58] "GET /socket.io/?EIO=4&transport=polling&t=PsBczLD&sid=ZHvg85kvmsk7flMFAAAE HTTP/1.1" 200 -
+2026-04-14 16:18:59,007 [INFO] werkzeug: 127.0.0.1 - - [14/Apr/2026 16:18:59] "GET /api/status HTTP/1.1" 200 -
+2026-04-14 16:18:59,951 [INFO] werkzeug: 127.0.0.1 - - [14/Apr/2026 16:18:59] "GET /socket.io/?EIO=4&transport=polling&t=PsBczad HTTP/1.1" 200 -
+2026-04-14 16:18:59,967 [INFO] dashboard.app: Dashboard client connected.
+2026-04-14 16:18:59,970 [INFO] werkzeug: 127.0.0.1 - - [14/Apr/2026 16:18:59] "POST /socket.io/?EIO=4&transport=polling&t=PsBczas&sid=RNUgWlBxLdCaicQ7AAAG HTTP/1.1" 200 -
+2026-04-14 16:18:59,975 [INFO] werkzeug: 127.0.0.1 - - [14/Apr/2026 16:18:59] "GET /socket.io/?EIO=4&transport=polling&t=PsBczaw&sid=RNUgWlBxLdCaicQ7AAAG HTTP/1.1" 200 -
+2026-04-14 16:18:59,985 [INFO] werkzeug: 127.0.0.1 - - [14/Apr/2026 16:18:59] "GET /api/status HTTP/1.1" 200 -
+2026-04-14 16:19:38,368 [INFO] core.pipeline: Running AI for: 'Turn off the light.'
+2026-04-14 16:19:38,369 [INFO] ai.executor: AI Execute [ollama]: 'Turn off the light.'
+2026-04-14 16:19:48,045 [INFO] core.pipeline: Running AI for: 'Turn off the light.'
+2026-04-14 16:19:48,088 [INFO] ai.executor: AI Execute [ollama]: 'Turn off the light.'
+2026-04-14 16:19:51,160 [INFO] core.pipeline: Running AI for: 'of the light.'
+2026-04-14 16:19:51,195 [INFO] ai.executor: AI Execute [ollama]: 'of the light.'
+2026-04-14 16:19:54,887 [INFO] ai.executor: AI Response [16516ms]: 'I'll turn off the living room light.'
+2026-04-14 16:19:59,045 [INFO] ai.executor: AI Response [10956ms]: 'The living room lights have been turned off.'
+2026-04-14 16:20:11,684 [INFO] ai.executor: AI Response [20488ms]: 'I didn't receive a complete sentence. Could you please rephrase or clarify what '
+2026-04-14 16:20:12,484 [WARNING] core.pipeline: Mic input appears near-silent for >5s (rms=0.000014). Check OS mic permissions, input mute, and selected device.
+2026-04-14 16:20:12,596 [INFO] core.pipeline: Mic input recovered (rms=0.000196).

@@ -18,7 +18,16 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 logger = logging.getLogger(__name__)
 
 app = Flask(__name__)
-socketio = SocketIO(app, cors_allowed_origins="*", async_mode="eventlet")
+is_windows = os.name == "nt"
+# eventlet can be unstable on Windows with frequent reconnects.
+# Use threading mode there for more predictable Socket.IO behavior.
+socketio = SocketIO(
+    app,
+    cors_allowed_origins="*",
+    async_mode="threading" if is_windows else "eventlet",
+    ping_timeout=30,
+    ping_interval=10,
+)
 
 # Global pipeline reference (set by main.py)
 _pipeline = None

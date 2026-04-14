@@ -134,7 +134,22 @@ class AIExecutor:
                 },
                 timeout=self.ollama_timeout,
             )
-            return resp.json().get("message", {}).get("content", "No response from Ollama.")
+            if resp.status_code != 200:
+                logger.error("Ollama HTTP %s: %s", resp.status_code, resp.text[:400])
+                return f"[Ollama HTTP {resp.status_code}] {resp.text[:200]}"
+
+            payload = resp.json()
+            if "error" in payload:
+                logger.error("Ollama API error: %s", payload.get("error"))
+                return f"[Ollama error] {payload.get('error')}"
+
+            message = payload.get("message", {}) or {}
+            content = (message.get("content") or "").strip()
+            if content:
+                return content
+
+            logger.error("Ollama empty response payload: %s", str(payload)[:400])
+            return "[Ollama] Empty response payload."
         except Exception as e:
             logger.error(f"Ollama error: {e}")
             return f"[Error] {e}"

@@ -191,16 +191,23 @@ socket.on('system_message', data => {
 
 // VAD update
 socket.on('vad_update', data => {
-  const prob = data.probability || 0;
+  const prob = Number(data.probability || 0);
+  const audioLevel = Number(data.audio_level || 0);
+  // Raw RMS from mic is often tiny (e.g. 0.001-0.01), so apply a
+  // perceptual gain curve to make quiet voice movement visible.
+  const meterLevel = Math.min(1, Math.sqrt(Math.max(0, audioLevel) * 20));
   const isSpeech = data.is_speech || false;
 
-  el.vadProbText.textContent = prob.toFixed(2);
+  // Show real mic loudness in the orb. Keep VAD probability in the label.
+  el.vadProbText.textContent = meterLevel.toFixed(2);
+  el.vadLabel.textContent = isSpeech
+    ? `Speech detected (VAD ${(prob * 100).toFixed(0)}%)`
+    : `Listening for speech (VAD ${(prob * 100).toFixed(0)}%)`;
 
   if (isSpeech !== speaking) {
     speaking = isSpeech;
     // Update orb style
     el.vadOrb.classList.toggle('speaking', isSpeech);
-    el.vadLabel.textContent = isSpeech ? 'Speech detected' : 'Listening for speech…';
     if (isSpeech) {
       stats.speechEvents++;
       updateStats();

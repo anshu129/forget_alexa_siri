@@ -7,7 +7,7 @@ audio:
   sample_rate: 16000          # Hz (Whisper expects 16kHz)
   channels: 1                 # Mono
   chunk_size: 512             # Frames per VAD chunk (~32ms @ 16kHz)
-  device_index: 1             # null = system default mic
+  device_index: 1             # use EarPods mic (known working on this machine)
 
 # --- Voice Activity Detection ---
 vad:

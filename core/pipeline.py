@@ -56,12 +56,15 @@ class AudioPipeline:
 
         self.sample_rate = config["audio"]["sample_rate"]
         self.chunk_size = config["audio"]["chunk_size"]
+        self.channels = config["audio"].get("channels", 1)
         self.device_index = config["audio"].get("device_index", None)
 
         self._running = False
         self._mic_thread: Optional[threading.Thread] = None
         self._process_thread: Optional[threading.Thread] = None
         self._audio_queue: queue.Queue = queue.Queue(maxsize=200)
+        self._near_silent_chunks = 0
+        self._audio_health_warned = False
 
         logger.info("Initializing pipeline components...")
 
@@ -140,7 +143,7 @@ class AudioPipeline:
 
         self._mic_thread.start()
         self._process_thread.start()
-        logger.info("🎙️  Pipeline started — listening...")
+        logger.info("Pipeline started - listening...")
 
     def stop(self):
         """Gracefully stop the pipeline."""
@@ -157,27 +160,76 @@ class AudioPipeline:
         def callback(indata, frames, time_info, status):
             if status:
                 logger.warning(f"Mic status: {status}")
-            chunk = indata[:, 0].copy()  # Mono
+            # Build a mono chunk robustly across devices/channels.
+            if indata.ndim == 2 and indata.shape[1] > 1:
+                chunk = np.mean(indata, axis=1, dtype=np.float32)
+            else:
+                chunk = indata[:, 0].astype(np.float32, copy=True)
             try:
                 self._audio_queue.put_nowait(chunk)
             except queue.Full:
                 pass  # Drop if queue backed up
 
-        try:
-            with sd.InputStream(
-                samplerate=self.sample_rate,
-                channels=1,
-                dtype="float32",
-                blocksize=self.chunk_size,
-                device=self.device_index,
-                callback=callback,
-            ):
-                logger.info(f"🎤 Mic stream open (SR={self.sample_rate}, chunk={self.chunk_size})")
-                while self._running:
-                    time.sleep(0.05)
-        except Exception as e:
-            logger.error(f"Mic capture error: {e}")
-            self._running = False
+        # Try configured device first, then default, then other valid input devices.
+        # This avoids startup failure when a stale/broken device index is configured.
+        candidate_devices = self._candidate_input_devices()
+        open_errors = []
+
+        for device in candidate_devices:
+            if not self._running:
+                return
+
+            try:
+                with sd.InputStream(
+                    samplerate=self.sample_rate,
+                    channels=self.channels,
+                    dtype="float32",
+                    blocksize=self.chunk_size,
+                    device=device,
+                    callback=callback,
+                ):
+                    selected = sd.query_devices(device, "input") if device is not None else sd.query_devices(kind="input")
+                    logger.info(
+                        "Mic stream open (device=%s, SR=%s, chunk=%s)",
+                        selected["name"],
+                        self.sample_rate,
+                        self.chunk_size,
+                    )
+                    while self._running:
+                        time.sleep(0.05)
+                    return
+            except Exception as e:
+                open_errors.append((device, str(e)))
+                logger.warning("Failed to open input device %s: %s", device, e)
+
+        logger.error("Mic capture error: unable to open any input device.")
+        for device, err in open_errors:
+            logger.error("  device=%s -> %s", device, err)
+        logger.error("Run `python main.py --list-devices` and set a valid `audio.device_index` in config.yaml.")
+        self._running = False
+
+    def _candidate_input_devices(self):
+        """Return ordered list of input devices to attempt opening."""
+        candidates = []
+        seen = set()
+
+        def add(device):
+            key = "default" if device is None else int(device)
+            if key not in seen:
+                seen.add(key)
+                candidates.append(device)
+
+        # 1) Configured device (if provided)
+        if self.device_index is not None:
+            add(self.device_index)
+        # 2) System default input device
+        add(None)
+        # 3) All remaining devices with input channels
+        for idx, dev in enumerate(sd.query_devices()):
+            if dev.get("max_input_channels", 0) > 0:
+                add(idx)
+
+        return candidates
 
     # ------------------------------------------------------------------ #
     #  Processing Thread
@@ -198,7 +250,36 @@ class AudioPipeline:
 
             # --- VAD ---
             is_speech, vad_prob = self.vad.is_speech(chunk)
-            self.emit_fn("vad_update", {"is_speech": is_speech, "probability": round(vad_prob, 3)})
+            # RMS gives a direct microphone loudness signal (0.0-1.0).
+            # We emit both VAD probability and audio level so the dashboard can
+            # show responsive sound activity instead of only speech confidence.
+            rms_level = float(np.sqrt(np.mean(np.square(chunk)))) if len(chunk) else 0.0
+            rms_level = min(max(rms_level, 0.0), 1.0)
+
+            # Audio health monitor:
+            # if incoming chunks stay near-silent for ~5s, likely wrong/muted input.
+            near_silence_threshold = 1e-4
+            chunks_for_health_window = max(1, int((self.sample_rate / self.chunk_size) * 5))
+            if rms_level < near_silence_threshold:
+                self._near_silent_chunks += 1
+                if self._near_silent_chunks >= chunks_for_health_window and not self._audio_health_warned:
+                    logger.warning(
+                        "Mic input appears near-silent for >5s (rms=%.6f). "
+                        "Check OS mic permissions, input mute, and selected device.",
+                        rms_level,
+                    )
+                    self._audio_health_warned = True
+            else:
+                if self._audio_health_warned:
+                    logger.info("Mic input recovered (rms=%.6f).", rms_level)
+                self._near_silent_chunks = 0
+                self._audio_health_warned = False
+
+            self.emit_fn("vad_update", {
+                "is_speech": is_speech,
+                "probability": round(vad_prob, 3),
+                "audio_level": round(rms_level, 3),
+            })
 
             # --- Buffer ---
             self.buffer.add_chunk(chunk, is_speech=is_speech)
@@ -258,7 +339,7 @@ class AudioPipeline:
 
     def _on_trigger_fired(self, event: DecisionEvent):
         """Called by DecisionEngine when a trigger fires."""
-        logger.info(f"🔥 Running AI for: '{event.text}'")
+        logger.info(f"Running AI for: '{event.text}'")
         self.emit_fn("trigger_fired", {
             "text": event.text,
             "score": round(event.top_score, 3),
