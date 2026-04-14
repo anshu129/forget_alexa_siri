@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Intent Audio AI — Live Dashboard</title>
+  <meta name="description" content="Real-time dashboard for the Intent-Based Always-On Audio AI System. Monitor VAD, transcription, intent scores and AI decisions live." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+  <!-- ─────────────── HEADER ─────────────── -->
+  <header class="header" id="header">
+    <div class="header-left">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 2a3 3 0 0 1 3 3v7a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3Z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="22"/>
+            <line x1="8"  y1="22" x2="16" y2="22"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="logo-title">Intent Audio AI</h1>
+          <p class="logo-subtitle">Always-On Intelligence</p>
+        </div>
+      </div>
+    </div>
+    <div class="header-center">
+      <div class="pipeline-steps" id="pipelineSteps">
+        <div class="step" id="step-mic">🎙 Mic</div>
+        <div class="step-arrow">→</div>
+        <div class="step" id="step-vad">VAD</div>
+        <div class="step-arrow">→</div>
+        <div class="step" id="step-buffer">Buffer</div>
+        <div class="step-arrow">→</div>
+        <div class="step" id="step-stt">STT</div>
+        <div class="step-arrow">→</div>
+        <div class="step" id="step-intent">Intent</div>
+        <div class="step-arrow">→</div>
+        <div class="step" id="step-ai">AI</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="status-pill" id="connectionPill">
+        <span class="status-dot" id="connectionDot"></span>
+        <span id="connectionLabel">Connecting…</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ─────────────── MAIN GRID ─────────────── -->
+  <main class="grid" id="mainGrid">
+
+    <!-- ── VAD Card ── -->
+    <section class="card card-vad" id="vadCard">
+      <div class="card-header">
+        <span class="card-icon">🎧</span>
+        <h2>Voice Activity Detection</h2>
+        <span class="badge badge-silero">Silero VAD</span>
+      </div>
+      <div class="vad-center">
+        <div class="vad-orb-wrapper">
+          <div class="vad-orb" id="vadOrb">
+            <div class="vad-orb-inner">
+              <span id="vadProbText">0.00</span>
+            </div>
+          </div>
+          <div class="vad-rings" id="vadRings">
+            <div class="vad-ring r1"></div>
+            <div class="vad-ring r2"></div>
+            <div class="vad-ring r3"></div>
+          </div>
+        </div>
+        <p class="vad-label" id="vadLabel">Listening for speech…</p>
+      </div>
+      <div class="waveform-wrap">
+        <canvas id="waveformCanvas" height="60"></canvas>
+      </div>
+    </section>
+
+    <!-- ── Transcription Card ── -->
+    <section class="card card-stt" id="sttCard">
+      <div class="card-header">
+        <span class="card-icon">🗣️</span>
+        <h2>Speech-to-Text</h2>
+        <span class="badge badge-whisper">Whisper</span>
+      </div>
+      <div class="transcript-area" id="transcriptArea">
+        <p class="transcript-placeholder" id="transcriptPlaceholder">Transcription will appear here…</p>
+        <div class="transcript-feed" id="transcriptFeed"></div>
+      </div>
+      <div class="stt-meta">
+        <span class="meta-chip" id="sttLang">lang: –</span>
+        <span class="meta-chip" id="sttTime">time: –</span>
+      </div>
+    </section>
+
+    <!-- ── Intent Scores Card ── -->
+    <section class="card card-intent" id="intentCard">
+      <div class="card-header">
+        <span class="card-icon">🧠</span>
+        <h2>Intent Classification</h2>
+        <span class="badge badge-zeroshot">Zero-Shot NLI</span>
+      </div>
+      <div class="intent-bars" id="intentBars">
+        <div class="intent-placeholder">Waiting for speech…</div>
+      </div>
+      <div class="threshold-row">
+        <label for="thresholdSlider">Trigger Threshold:</label>
+        <input type="range" id="thresholdSlider" min="0.4" max="0.99" step="0.01" value="0.72" />
+        <span id="thresholdValue">0.72</span>
+      </div>
+    </section>
+
+    <!-- ── Decision Log Card ── -->
+    <section class="card card-decision" id="decisionCard">
+      <div class="card-header">
+        <span class="card-icon">⚙️</span>
+        <h2>Decision Engine</h2>
+        <span class="counter-badge" id="triggerCount">0 triggers</span>
+      </div>
+      <div class="decision-feed" id="decisionFeed">
+        <div class="decision-placeholder">Decisions will appear here…</div>
+      </div>
+    </section>
+
+    <!-- ── AI Response Card ── -->
+    <section class="card card-ai" id="aiCard">
+      <div class="card-header">
+        <span class="card-icon">🤖</span>
+        <h2>AI Response</h2>
+        <span class="badge badge-ai" id="aiBadge">mock</span>
+      </div>
+      <div class="ai-response-area" id="aiResponseArea">
+        <div class="ai-placeholder">
+          <div class="ai-placeholder-icon">🤖</div>
+          <p>Waiting for a trigger…</p>
+          <p class="ai-hint">Say an assistant command to fire the AI</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Stats Card ── -->
+    <section class="card card-stats" id="statsCard">
+      <div class="card-header">
+        <span class="card-icon">📊</span>
+        <h2>Session Stats</h2>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-item">
+          <span class="stat-value" id="statSpeechEvents">0</span>
+          <span class="stat-label">Speech Events</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="statTranscriptions">0</span>
+          <span class="stat-label">Transcriptions</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="statTriggers">0</span>
+          <span class="stat-label">Triggers Fired</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="statAvgScore">–</span>
+          <span class="stat-label">Avg Intent Score</span>
+        </div>
+      </div>
+      <div class="session-log" id="sessionLog">
+        <p class="session-log-title">System Log</p>
+        <div id="systemMessages"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ─────────────── TRIGGER TOAST ─────────────── -->
+  <div class="trigger-toast" id="triggerToast">
+    <div class="trigger-toast-icon">🔥</div>
+    <div>
+      <p class="trigger-toast-title">Intent Detected!</p>
+      <p class="trigger-toast-text" id="triggerToastText"></p>
+    </div>
+  </div>
+
+  <script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+  <script src="/static/js/dashboard.js"></script>
+</body>
+</html>

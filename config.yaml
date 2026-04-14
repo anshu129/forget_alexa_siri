@@ -1,0 +1,65 @@
+# ============================================================
+# Intent-Based Always-On Audio AI System — Configuration
+# ============================================================
+
+# --- Audio Input ---
+audio:
+  sample_rate: 16000          # Hz (Whisper expects 16kHz)
+  channels: 1                 # Mono
+  chunk_size: 512             # Frames per VAD chunk (~32ms @ 16kHz)
+  device_index: null          # null = system default mic
+
+# --- Voice Activity Detection ---
+vad:
+  model: "silero_vad"
+  threshold: 0.5              # Speech probability threshold (0.0–1.0)
+  min_speech_duration_ms: 250 # Ignore speech blips shorter than this
+  min_silence_ms: 700         # Silence gap to consider speech ended
+
+# --- Rolling Audio Buffer ---
+buffer:
+  window_seconds: 8           # Keep last N seconds of audio
+  max_silence_before_flush: 3 # Seconds of silence before flushing buffer
+
+# --- Speech-to-Text ---
+stt:
+  model: "base"               # tiny | base | small | medium | large
+  language: null              # null = auto-detect; "en" for English-only
+  fp16: false                 # Set true if you have GPU
+
+# --- Intent Classification ---
+intent:
+  model: "facebook/bart-large-mnli"
+  candidate_labels:
+    - "assistant command"
+    - "casual conversation"
+    - "background noise or unintelligible speech"
+  trigger_label: "assistant command"
+  threshold: 0.72             # Minimum score to fire a trigger
+  multi_label: false
+
+# --- Decision Engine ---
+decision:
+  cooldown_seconds: 2.0       # Min seconds between triggers
+  log_to_db: true
+  db_path: "logs/decisions.db"
+
+# --- AI Execution Layer ---
+ai:
+  backend: "mock"             # mock | openai | ollama
+  openai_model: "gpt-4o-mini"
+  ollama_model: "llama3"
+  ollama_host: "http://localhost:11434"
+  mock_response: "I heard you and I'm ready to help!"
+
+# --- Dashboard ---
+dashboard:
+  host: "127.0.0.1"
+  port: 5000
+  debug: false
+  secret_key: "intent-audio-ai-secret-2024"
+
+# --- Logging ---
+logging:
+  level: "INFO"               # DEBUG | INFO | WARNING | ERROR
+  log_file: "logs/app.log"

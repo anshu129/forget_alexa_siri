@@ -1,0 +1,32 @@
+# Intent-Based Always-On Audio AI System
+# Core ML dependencies
+torch>=2.0.0
+torchaudio>=2.0.0
+openai-whisper>=20231117
+transformers>=4.35.0
+accelerate>=0.24.0
+
+# Audio I/O
+sounddevice>=0.4.6
+numpy>=1.24.0
+scipy>=1.11.0
+
+# Web dashboard
+flask>=3.0.0
+flask-socketio>=5.3.6
+eventlet>=0.35.1
+
+# Database / logging
+# (sqlite3 is built-in)
+
+# Utilities
+pyyaml>=6.0
+colorlog>=6.7.0
+click>=8.1.7
+
+# Optional: OpenAI API for AI execution layer
+openai>=1.3.0
+
+# Development / testing
+pytest>=7.4.0
+pytest-mock>=3.12.0
